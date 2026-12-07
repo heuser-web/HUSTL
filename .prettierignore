@@ -1,0 +1,10 @@
+.next
+node_modules
+pnpm-lock.yaml
+public
+supabase/.temp
+src/lib/supabase/database.types.ts
+playwright-report
+test-results
+skill-observations
+src/components/ui
