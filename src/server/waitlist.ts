@@ -24,7 +24,11 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
   }
 
   if (!hasSupabaseEnv()) {
-    return { status: "error", message: "The waitlist is down for a moment. Try again soon." }
+    // Demo mode: no database is connected, so be honest that nothing was stored.
+    return {
+      status: "success",
+      message: `This is the demo, so nothing was saved. In the real app you'd now be on the list for ${parsed.data.schoolName}.`,
+    }
   }
 
   const supabase = await createSupabaseServerClient()

@@ -20,7 +20,10 @@ export function WaitlistForm({ defaultEmail = "" }: { defaultEmail?: string }) {
   } = useForm<WaitlistInput>({
     resolver: zodResolver(waitlistSchema),
     defaultValues: { email: defaultEmail, schoolName: "" },
-    mode: "onTouched",
+    // Validate on submit, then live while fixing. Validating on blur shifts the
+    // layout under the pointer and swallows the submit click.
+    mode: "onSubmit",
+    reValidateMode: "onChange",
   })
 
   if (state.status === "success") {
