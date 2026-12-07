@@ -8,8 +8,9 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-lime text-bg [a]:hover:bg-lime-press",
-        purple: "bg-purple/20 text-purple-text ring-1 ring-purple/40",
+        default: "bg-ink text-paper [a]:hover:bg-ink-2",
+        ember: "bg-ember-soft text-ember",
+        pine: "bg-pine-soft text-pine",
         secondary:
           "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
         destructive:

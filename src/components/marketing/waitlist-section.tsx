@@ -2,22 +2,20 @@ import { WaitlistForm } from "./waitlist-form"
 
 export function WaitlistSection() {
   return (
-    <section id="waitlist" className="scroll-mt-20 px-4 pb-24 sm:px-6">
-      <div className="mx-auto max-w-6xl rounded-[32px] bg-[linear-gradient(135deg,var(--purple-deep),#3a1fb8)] p-7 sm:p-12">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
-            <h2 className="font-display text-[clamp(2.8rem,9vw,5.5rem)] text-white">
-              not at UNR?
-              <br />
-              <span className="text-lime">bring HUSTL to you.</span>
-            </h2>
-            <p className="mt-4 max-w-md text-lg text-white/85">
-              drop your email and school. we open new campuses where students ask the loudest.
-            </p>
-          </div>
-          <div className="rounded-card bg-bg/90 p-6 ring-1 ring-white/10 sm:p-8">
-            <WaitlistForm />
-          </div>
+    <section id="waitlist" className="scroll-mt-20 border-t border-rule bg-sunk/60">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-20 lg:py-24">
+        <div>
+          <p className="label-caps text-muted-foreground">Not at UNR?</p>
+          <h2 className="font-display mt-4 text-[clamp(2.6rem,7vw,4.25rem)] text-ink">
+            Bring HUSTL to <em className="text-ember">your</em> campus.
+          </h2>
+          <p className="mt-7 max-w-md leading-relaxed text-ink-2">
+            Leave your email and school. We open new campuses where students ask the loudest, and we&apos;ll email you
+            once, when it&apos;s live.
+          </p>
+        </div>
+        <div className="rounded-[20px] bg-card p-6 ring-1 ring-rule sm:p-8">
+          <WaitlistForm />
         </div>
       </div>
     </section>

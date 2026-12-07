@@ -1,101 +1,107 @@
 import Link from "next/link"
-import { ArrowRight, ShieldCheck } from "lucide-react"
-import { TaskCard, type TaskCardData } from "@/components/brand/task-card"
+import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { formatCents } from "@/lib/money"
 
-// Illustrative examples only (not real people).
-const EXAMPLES: TaskCardData[] = [
+// Illustrative posts, not real people or real listings.
+const BOARD = [
+  { title: "Help me move a couch to an apartment off Virginia St", meta: "Moving · Argenta Hall · today", cents: 4000 },
+  { title: "5 AM ride to the airport, one bag", meta: "Rides · Canada Hall · Fri 5:00 AM", cents: 2500 },
   {
-    id: "ex-1",
-    title: "help me move a couch from Argenta to an apt off Virginia St",
-    category: "moving",
-    priceCents: 4000,
-    urgency: "today",
-    place: "Argenta Hall",
-    postedAgo: "4m ago",
-    poster: { name: "Jordan R.", rating: 4.9, ratingCount: 23 },
+    title: "Grab my food from the Student Union, I'm stuck in lab",
+    meta: "Food run · Student Union",
+    cents: 1000,
+    asap: true,
   },
   {
-    id: "ex-2",
-    title: "5 AM ride to RNO on friday, I have one bag",
-    category: "rides",
-    priceCents: 2500,
-    urgency: "scheduled",
-    place: "Canada Hall",
-    postedAgo: "just now",
-    poster: { name: "Priya S.", rating: 5, ratingCount: 8 },
+    title: "CHEM 121 tutor before Thursday's exam",
+    meta: "Tutoring · Knowledge Center · tonight",
+    cents: 3000,
+    suffix: "/hr",
   },
-  {
-    id: "ex-3",
-    title: "grab my food from the Student Union, I'm stuck in lab",
-    category: "food_runs",
-    priceCents: 1000,
-    urgency: "asap",
-    place: "Student Union",
-    postedAgo: "12m ago",
-    poster: { name: "Marcus T.", rating: 4.8, ratingCount: 41 },
-  },
+  { title: "Mini-fridge, works great, you carry it", meta: "Dorm & furniture · Nye Hall", cents: 4500 },
 ]
+
+function Board() {
+  return (
+    <div aria-hidden className="relative mx-auto w-full max-w-[460px] lg:mx-0 lg:ml-auto">
+      {/* a strip of tape holding the sheet up */}
+      <div className="absolute -top-3 left-1/2 z-10 h-7 w-28 -translate-x-1/2 -rotate-2 rounded-[3px] bg-[#e4d8c2]/90 shadow-[0_1px_2px_rgb(26_23_18/0.08)]" />
+      <div className="relative rotate-[0.6deg] rounded-[20px] bg-card px-5 pt-7 pb-4 shadow-[0_1px_0_rgb(26_23_18/0.04),0_24px_48px_-28px_rgb(26_23_18/0.35)] ring-1 ring-rule sm:px-7">
+        <div className="flex items-baseline justify-between border-b border-ink pb-2.5">
+          <p className="label-caps text-ink">Today on the board</p>
+          <p className="label-caps text-muted-foreground">UNR</p>
+        </div>
+        <ul className="divide-y divide-rule">
+          {BOARD.map((row, i) => (
+            <li key={row.title} className="animate-rise py-3.5" style={{ animationDelay: `${150 + i * 90}ms` }}>
+              <div className="flex items-baseline gap-2">
+                <p className="min-w-0 font-serif text-[1.02rem] leading-snug font-medium tracking-[-0.01em] text-pretty text-ink">
+                  {row.title}
+                </p>
+                <span className="leader hidden sm:block" />
+                <p className="shrink-0 font-semibold text-pine tabular-nums">
+                  {formatCents(row.cents)}
+                  {row.suffix ? <span className="text-sm font-medium">{row.suffix}</span> : null}
+                </p>
+              </div>
+              <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                {row.asap ? <span className="label-caps text-[0.65rem] text-ember">ASAP</span> : null}
+                {row.meta}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_10%_0%,rgb(123_92_255/0.35),transparent_70%),radial-gradient(50%_40%_at_100%_70%,rgb(200_255_46/0.14),transparent_70%)]"
-      />
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pt-12 pb-20 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:pt-20 lg:pb-28">
-        <div className="flex flex-col items-start gap-6">
-          <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-semibold ring-1 ring-line-strong">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime opacity-60 motion-reduce:hidden" />
-              <span className="relative inline-flex size-2 rounded-full bg-lime" />
-            </span>
-            live at UNR · .edu only
-          </span>
-          <h1 className="font-display text-[clamp(3.6rem,15vw,6.25rem)] text-text">
-            your campus.
-            <br />
-            <span className="text-lime">on demand.</span>
-          </h1>
-          <p className="max-w-md text-lg text-pretty text-muted-foreground">
-            post a task, book a student, sell your stuff. everyone&apos;s verified, everyone&apos;s from your campus,
-            and your money&apos;s held until the job is done.
+    <section className="relative">
+      <div className="mx-auto grid max-w-6xl gap-14 px-5 pt-14 pb-20 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10 lg:pt-24 lg:pb-28">
+        <div className="flex flex-col items-start">
+          <p className="flex items-center gap-2 text-sm font-medium text-ink-2">
+            <span aria-hidden className="size-2 rounded-full bg-ember" />
+            University of Nevada, Reno · students only
           </p>
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <h1 className="font-display mt-6 text-[clamp(3.3rem,13.5vw,6.4rem)] text-ink">
+            Your campus,
+            <br />
+            <em className="text-ember">on demand.</em>
+          </h1>
+          <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-pretty text-ink-2">
+            A hand with a couch. A 5 AM airport ride. A tutor the night before. A cheap mini-fridge. HUSTL is where
+            students post what they need and other students get paid to do it.
+          </p>
+          <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-5">
             <Button asChild size="lg" className="w-full sm:w-auto">
               <Link href="/sign-in">
-                get in with your .edu <ArrowRight />
+                Join with your .edu <ArrowRight />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-              <a href="#how">how it works</a>
-            </Button>
+            <a
+              href="#how"
+              className="inline-flex h-11 items-center justify-center text-[0.95rem] font-medium text-ink underline decoration-rule-strong underline-offset-[6px] hover:decoration-ink"
+            >
+              See how it works
+            </a>
           </div>
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <ShieldCheck aria-hidden className="size-4 text-lime" />
-            free to join. you only pay when you book.
-          </p>
+          <dl className="mt-12 grid w-full max-w-[34rem] grid-cols-3 gap-4 border-t border-rule pt-5 text-sm">
+            {[
+              ["Verified", ".edu email only"],
+              ["Local", "your campus, nobody else"],
+              ["Protected", "paid when it's done"],
+            ].map(([term, detail]) => (
+              <div key={term}>
+                <dt className="font-semibold text-ink">{term}</dt>
+                <dd className="mt-0.5 text-muted-foreground">{detail}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-
-        {/* A loose stack of example cards: two on phones, three from sm up. */}
-        <div aria-hidden className="relative mx-auto h-[410px] w-full max-w-[400px] sm:h-[600px]">
-          <div className="absolute top-0 left-0 z-10 w-[90%] -rotate-3 animate-rise [animation-delay:120ms]">
-            <div className="animate-float [animation-delay:-2s]">
-              <TaskCard task={EXAMPLES[0]!} className="shadow-2xl shadow-black/60" />
-            </div>
-          </div>
-          <div className="absolute top-[190px] right-0 z-20 hidden w-[88%] rotate-2 animate-rise [animation-delay:260ms] sm:block">
-            <div className="animate-float [animation-delay:-4s]">
-              <TaskCard task={EXAMPLES[1]!} className="shadow-2xl shadow-black/60 ring-purple/60" />
-            </div>
-          </div>
-          <div className="absolute top-[196px] left-[3%] z-30 w-[88%] -rotate-1 animate-rise [animation-delay:400ms] sm:top-[385px]">
-            <div className="animate-float">
-              <TaskCard task={EXAMPLES[2]!} className="shadow-2xl shadow-black/60" />
-            </div>
-          </div>
-        </div>
+        <Board />
       </div>
     </section>
   )

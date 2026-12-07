@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 /** Shape-matched placeholder for a feed card. Never a spinner. */
 export function FeedCardSkeleton({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("flex flex-col gap-4 rounded-card bg-surface p-5 ring-1 ring-line", className)}>
+    <div aria-hidden className={cn("flex flex-col gap-4 rounded-card bg-card p-5 ring-1 ring-rule", className)}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <Skeleton className="size-11 rounded-full" />

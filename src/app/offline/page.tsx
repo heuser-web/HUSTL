@@ -11,12 +11,12 @@ export default function OfflinePage() {
     <main id="main" className="grid min-h-dvh place-items-center px-6 text-center">
       <div className="flex max-w-sm flex-col items-center gap-5">
         <Logo size="lg" />
-        <div className="grid size-16 place-items-center rounded-full bg-surface text-warning ring-1 ring-line">
+        <div className="grid size-16 place-items-center rounded-full bg-sunk text-ink">
           <WifiOff aria-hidden className="size-7" />
         </div>
-        <h1 className="font-display text-5xl">no signal</h1>
+        <h1 className="font-display text-5xl">No signal.</h1>
         <p className="text-muted-foreground">
-          you&apos;re offline. your chats and gigs are safe. reconnect and we&apos;ll pick right back up.
+          You&apos;re offline. Your chats and gigs are safe. Reconnect and we&apos;ll pick right back up.
         </p>
         <RetryButton />
       </div>

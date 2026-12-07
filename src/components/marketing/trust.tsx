@@ -1,48 +1,46 @@
-import { BadgeCheck, Ban, Lock, MapPin, MessageCircle, Star } from "lucide-react"
-
-const POINTS = [
+const SAFEGUARDS = [
+  { title: "Verified students", body: "Every account is tied to a .edu email at your school. No burner accounts." },
+  { title: "Your campus only", body: "You only ever see people and posts from your own campus." },
   {
-    icon: BadgeCheck,
-    title: ".edu verified",
-    body: "everyone on HUSTL is a real student at your school. no burner accounts.",
+    title: "Money held until it's done",
+    body: "Payment locks in when a job is accepted and is released when it's finished.",
   },
-  { icon: MapPin, title: "campus-only", body: "you only see your own campus. no randos from across town." },
-  { icon: Lock, title: "money held", body: "payment locks in when a job is accepted and releases when it's done." },
   {
-    icon: Star,
-    title: "reviews both ways",
-    body: "after every job, both sides rate each other. reputation is earned.",
+    title: "Reviews both ways",
+    body: "After every job, both sides rate each other. Reputation is earned, not bought.",
   },
-  { icon: Ban, title: "report & block", body: "on every profile, post and message. a real human reviews reports." },
-  { icon: MessageCircle, title: "keep it on HUSTL", body: "no need to share your number. meet at busy campus spots." },
+  { title: "Report and block", body: "On every profile, post and message. A real person reviews every report." },
+  { title: "Keep it on HUSTL", body: "Chat in the app, meet at busy campus spots, never hand out your number." },
 ]
 
 export function Trust() {
   return (
-    <section id="safety" className="scroll-mt-20 px-4 py-20 sm:px-6 lg:py-28">
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-navy p-7 ring-1 ring-white/10 sm:p-12">
-        <p className="text-sm font-bold text-lime">trust &amp; safety</p>
-        <h2 className="mt-2 font-display text-[clamp(3rem,9vw,5.5rem)]">safe by default.</h2>
-        <p className="mt-4 max-w-xl text-lg text-[#c9cfe0]">
-          instagram stories and group chats don&apos;t check who you&apos;re meeting. we do.
-        </p>
-        <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-          {POINTS.map((p) => (
-            <li key={p.title} className="flex gap-4">
-              <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-lime text-bg">
-                <p.icon aria-hidden className="size-5" />
-              </span>
-              <div>
-                <h3 className="font-bold">{p.title}</h3>
-                <p className="mt-1 text-sm text-[#c9cfe0]">{p.body}</p>
+    <section id="safety" className="scroll-mt-20 border-t border-rule">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-28">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className="label-caps text-muted-foreground">Trust & safety</p>
+          <h2 className="font-display mt-4 text-[clamp(2.6rem,7vw,4.25rem)] text-ink">
+            Everyone here goes to your school. <em className="text-ember">That&apos;s the point.</em>
+          </h2>
+          <p className="mt-6 max-w-md leading-relaxed text-ink-2">
+            Instagram stories and group chats don&apos;t check who you&apos;re meeting. HUSTL does, before anyone can
+            post, accept or message.
+          </p>
+        </div>
+        <div>
+          <dl className="grid gap-x-10 sm:grid-cols-2">
+            {SAFEGUARDS.map((s) => (
+              <div key={s.title} className="border-t border-rule py-6">
+                <dt className="font-semibold text-ink">{s.title}</dt>
+                <dd className="mt-1.5 leading-relaxed text-ink-2">{s.body}</dd>
               </div>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-10 rounded-2xl bg-white/5 p-4 text-sm text-[#c9cfe0] ring-1 ring-white/10">
-          not allowed: doing someone&apos;s homework or exams (tutoring is fine), alcohol, drugs, weapons, or anything
-          illegal. every post gets checked before it goes live.
-        </p>
+            ))}
+          </dl>
+          <p className="mt-6 rounded-2xl bg-ember-soft px-5 py-4 text-sm leading-relaxed text-ember">
+            <span className="font-semibold">Not on HUSTL:</span> doing someone&apos;s assignments or exams (tutoring is
+            fine), alcohol, drugs, weapons, or anything illegal. Every post is checked before it goes live.
+          </p>
+        </div>
       </div>
     </section>
   )

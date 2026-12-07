@@ -4,7 +4,7 @@ import { useMemo } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Check } from "lucide-react"
 
-const COLORS = ["var(--lime)", "var(--purple)", "var(--text)", "#4dd8ff"]
+const COLORS = ["var(--pine)", "var(--ember)", "var(--ink)", "var(--warn)"]
 
 /**
  * The "task completed" / "payment released" moment: a springy checkmark and a
@@ -54,7 +54,7 @@ export function SuccessBurst({ show, title, body }: { show: boolean; title: stri
                 />
               ))}
             <motion.div
-              className="grid size-20 place-items-center rounded-full bg-lime text-bg shadow-[0_0_60px_-10px_var(--lime)]"
+              className="grid size-20 place-items-center rounded-full bg-pine text-paper"
               initial={{ scale: 0.3, rotate: -30 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 420, damping: 16 }}
@@ -62,7 +62,7 @@ export function SuccessBurst({ show, title, body }: { show: boolean; title: stri
               <Check aria-hidden className="size-10" strokeWidth={3.5} />
             </motion.div>
           </div>
-          <p className="font-display text-4xl text-text">{title}</p>
+          <p className="font-display text-4xl text-ink">{title}</p>
           {body ? <p className="max-w-xs text-sm text-muted-foreground">{body}</p> : null}
         </motion.div>
       ) : null}

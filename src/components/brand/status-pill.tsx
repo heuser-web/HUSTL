@@ -2,11 +2,11 @@ import { cn } from "cn"
 import { TASK_STATUSES, type StatusTone, type TaskStatus } from "@/lib/catalog"
 
 const toneClass: Record<StatusTone, string> = {
-  lime: "bg-lime/12 text-lime ring-lime/30",
-  purple: "bg-purple/18 text-purple-text ring-purple/40",
-  warning: "bg-warning/12 text-warning ring-warning/30",
-  danger: "bg-danger/12 text-danger ring-danger/30",
-  muted: "bg-surface-2 text-muted-foreground ring-line-strong",
+  pine: "bg-pine-soft text-pine",
+  ink: "bg-card text-ink ring-1 ring-rule-strong",
+  warn: "bg-warn-soft text-warn",
+  danger: "bg-danger/10 text-danger",
+  muted: "bg-sunk text-muted-foreground",
 }
 
 /** Task/booking lifecycle state, readable at a glance. */
@@ -15,7 +15,7 @@ export function StatusPill({ status, className }: { status: TaskStatus; classNam
   return (
     <span
       className={cn(
-        "inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-semibold ring-1",
+        "inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-semibold",
         toneClass[meta.tone],
         className,
       )}

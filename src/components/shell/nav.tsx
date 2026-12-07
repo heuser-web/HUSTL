@@ -24,7 +24,7 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-/** Mobile bottom tab bar with the big lime + in the middle. */
+/** Mobile bottom tab bar with the post button in the middle. */
 export function BottomNav({ preview = false, unread = 0 }: { preview?: boolean; unread?: number }) {
   const pathname = usePathname() ?? ""
   const [left, right] = [NAV_ITEMS.slice(0, 2), NAV_ITEMS.slice(2)]
@@ -36,14 +36,14 @@ export function BottomNav({ preview = false, unread = 0 }: { preview?: boolean; 
         href={it.href}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl text-[11px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-lime",
-          active ? "text-lime" : "text-muted-foreground hover:text-text",
+          "relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl text-[11px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ink",
+          active ? "text-ink" : "text-muted-foreground hover:text-ink",
         )}
       >
-        <it.icon aria-hidden className="size-6" strokeWidth={active ? 2.6 : 2} />
+        <it.icon aria-hidden className="size-6" strokeWidth={active ? 2.4 : 1.8} />
         {it.label}
         {it.href === "/inbox" && unread > 0 ? (
-          <span className="absolute top-1.5 right-[calc(50%-18px)] grid h-4 min-w-4 place-items-center rounded-full bg-lime px-1 text-[10px] font-bold text-bg">
+          <span className="absolute top-1.5 right-[calc(50%-18px)] grid h-4 min-w-4 place-items-center rounded-full bg-ember px-1 text-[10px] font-bold text-paper">
             {unread > 9 ? "9+" : unread}
             <span className="sr-only"> unread</span>
           </span>
@@ -55,7 +55,7 @@ export function BottomNav({ preview = false, unread = 0 }: { preview?: boolean; 
     <nav
       aria-label="Main"
       className={cn(
-        "z-40 border-t border-line bg-bg/90 backdrop-blur-xl",
+        "z-40 border-t border-rule bg-paper/92 backdrop-blur-md",
         preview ? "relative" : "pb-safe fixed inset-x-0 bottom-0 lg:hidden",
       )}
     >
@@ -64,12 +64,8 @@ export function BottomNav({ preview = false, unread = 0 }: { preview?: boolean; 
         <div className="flex flex-1 justify-center">
           <PostChooser
             trigger={
-              <Button
-                size="icon-lg"
-                aria-label="Post something"
-                className="-mt-7 shadow-[0_10px_40px_-8px_var(--lime)]"
-              >
-                <Plus className="size-7" strokeWidth={3} />
+              <Button size="icon-lg" aria-label="Post something">
+                <Plus className="size-6" strokeWidth={2.5} />
               </Button>
             }
           />
@@ -86,16 +82,16 @@ export function SideNav({ preview = false, campusName }: { preview?: boolean; ca
   return (
     <aside
       className={cn(
-        "hidden w-64 shrink-0 flex-col gap-2 border-r border-line bg-bg px-4 py-6 lg:flex",
+        "hidden w-64 shrink-0 flex-col gap-2 border-r border-rule bg-paper px-4 py-6 lg:flex",
         preview ? "relative h-[520px]" : "sticky top-0 h-dvh",
       )}
     >
-      <Link href="/home" className="mb-2 rounded-xl px-3 outline-none focus-visible:ring-2 focus-visible:ring-lime">
-        <Logo size="md" />
+      <Link href="/home" className="mb-1 rounded-xl px-3 outline-none focus-visible:ring-2 focus-visible:ring-ink">
+        <Logo size="sm" />
         <span className="sr-only">HUSTL home</span>
       </Link>
-      {campusName ? <p className="mb-4 px-3 text-xs font-semibold text-muted-foreground">{campusName}</p> : null}
-      <nav aria-label="Main" className="flex flex-col gap-1">
+      {campusName ? <p className="mb-4 px-3 text-xs font-medium text-muted-foreground">{campusName}</p> : null}
+      <nav aria-label="Main" className="flex flex-col gap-0.5">
         {[...NAV_ITEMS, ...DESKTOP_EXTRAS].map((it) => {
           const active = isActive(pathname, it.href)
           return (
@@ -104,11 +100,11 @@ export function SideNav({ preview = false, campusName }: { preview?: boolean; ca
               href={it.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex h-12 items-center gap-3 rounded-full px-4 text-[0.95rem] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-lime",
-                active ? "bg-surface text-lime" : "text-muted-foreground hover:bg-surface hover:text-text",
+                "flex h-11 items-center gap-3 rounded-xl px-3 text-[0.95rem] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ink",
+                active ? "bg-sunk text-ink" : "text-muted-foreground hover:bg-sunk/60 hover:text-ink",
               )}
             >
-              <it.icon aria-hidden className="size-5" />
+              <it.icon aria-hidden className="size-5" strokeWidth={active ? 2.3 : 1.8} />
               {it.label}
             </Link>
           )
@@ -118,7 +114,7 @@ export function SideNav({ preview = false, campusName }: { preview?: boolean; ca
         <PostChooser
           trigger={
             <Button size="lg" className="w-full">
-              <Plus strokeWidth={3} /> Post
+              <Plus strokeWidth={2.5} /> Post
             </Button>
           }
         />

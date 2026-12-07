@@ -65,11 +65,11 @@ export const INTENTS = [
  * the 48h auto-release clock is running.
  */
 export const TASK_STATUSES = [
-  { key: "open", label: "Open", hint: "waiting for a hustler", tone: "lime" },
-  { key: "accepted", label: "Locked in", hint: "a hustler said yes", tone: "purple" },
-  { key: "in_progress", label: "On it", hint: "work in progress", tone: "purple" },
-  { key: "completed", label: "Done?", hint: "confirm to release payment", tone: "warning" },
-  { key: "paid", label: "Paid", hint: "money released", tone: "lime" },
+  { key: "open", label: "Open", hint: "waiting for a hustler", tone: "pine" },
+  { key: "accepted", label: "Locked in", hint: "a hustler said yes", tone: "ink" },
+  { key: "in_progress", label: "On it", hint: "work in progress", tone: "ink" },
+  { key: "completed", label: "Done?", hint: "confirm to release payment", tone: "warn" },
+  { key: "paid", label: "Paid", hint: "money released", tone: "pine" },
   { key: "reviewed", label: "Reviewed", hint: "all wrapped up", tone: "muted" },
   { key: "cancelled", label: "Cancelled", hint: "no charge", tone: "muted" },
   { key: "disputed", label: "Disputed", hint: "a human is looking", tone: "danger" },

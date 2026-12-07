@@ -1,78 +1,66 @@
-import { cn } from "cn"
-import { CategoryIcon } from "@/components/brand/category-icon"
-import { PricePill } from "@/components/brand/price-pill"
+import { formatCents } from "@/lib/money"
 
 const PILLARS = [
   {
-    key: "tasks",
-    kicker: "need help?",
-    title: "tasks",
-    body: "short gigs, right now. moves, rides, errands, food runs.",
-    tone: "purple" as const,
-    kind: "task" as const,
-    examples: [
-      { label: "help moving a couch", cents: 4000, cat: "moving" },
-      { label: "5 AM airport ride", cents: 2500, cat: "rides" },
-      { label: "printer emergency", cents: 1500, cat: "tech_help" },
+    kicker: "Need a hand",
+    title: "Tasks",
+    body: "Short gigs, right now. Moves, rides, errands, food runs.",
+    items: [
+      { label: "Help moving a couch", cents: 4000 },
+      { label: "5 AM airport ride", cents: 2500 },
+      { label: "Printer emergency", cents: 1500 },
+      { label: "Move-out deep clean", cents: 5000 },
     ],
   },
   {
-    key: "services",
-    kicker: "got skills?",
-    title: "services",
-    body: "student pros with real reviews. cuts, tutoring, photos, design.",
-    tone: "lime" as const,
-    kind: "service" as const,
-    examples: [
-      { label: "fresh cut before formal", cents: 2000, cat: "hair_beauty" },
-      { label: "CHEM 121 tutor", cents: 3000, cat: "tutoring", suffix: "/hr" },
-      { label: "grad pics", cents: 6000, cat: "photography", suffix: "+" },
+    kicker: "Have a skill",
+    title: "Services",
+    body: "Student pros with real reviews. Cuts, tutoring, photos, design.",
+    items: [
+      { label: "Fresh cut before formal", cents: 2000 },
+      { label: "CHEM 121 tutoring", cents: 3000, suffix: "/hr" },
+      { label: "Grad photos", cents: 6000, suffix: "+" },
+      { label: "Resume review", cents: 1500 },
     ],
   },
   {
-    key: "market",
-    kicker: "on a budget?",
-    title: "market",
-    body: "used stuff from people down the hall. no shipping, meet on campus.",
-    tone: "lime" as const,
-    kind: "listing" as const,
-    examples: [
-      { label: "mini-fridge", cents: 4500, cat: "dorm_furniture" },
-      { label: "CHEM 121 textbook", cents: 3500, cat: "textbooks" },
-      { label: '27" monitor', cents: 6000, cat: "electronics" },
+    kicker: "Selling stuff",
+    title: "Market",
+    body: "Used stuff from down the hall. No shipping, meet on campus.",
+    items: [
+      { label: "Mini-fridge", cents: 4500 },
+      { label: "CHEM 121 textbook", cents: 3500 },
+      { label: '27" monitor', cents: 6000 },
+      { label: "Game-day tickets", cents: 3000 },
     ],
   },
 ]
 
 export function Pillars() {
   return (
-    <section className="bg-surface/40 px-4 py-20 sm:px-6 lg:py-28">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="font-display text-[clamp(3rem,10vw,6rem)]">
-          one app. <span className="text-lime">three hustles.</span>
-        </h2>
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+    <section className="border-t border-rule bg-sunk/60">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+        <div className="max-w-2xl">
+          <p className="label-caps text-muted-foreground">One app, three ways to use it</p>
+          <h2 className="font-display mt-4 text-[clamp(2.6rem,7vw,4.25rem)] text-ink">
+            Whatever the week throws at you.
+          </h2>
+        </div>
+        <div className="mt-14 grid divide-y divide-rule-strong border-y border-rule-strong lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {PILLARS.map((p) => (
-            <article
-              key={p.key}
-              className={cn(
-                "flex flex-col gap-5 rounded-card p-7 ring-1",
-                p.tone === "purple" ? "bg-purple-deep/25 ring-purple/50" : "bg-surface ring-line",
-              )}
-            >
-              <p className={cn("text-sm font-bold", p.tone === "purple" ? "text-purple-text" : "text-lime")}>
-                {p.kicker}
-              </p>
-              <h3 className="-mt-2 font-display text-6xl">{p.title}</h3>
-              <p className="text-muted-foreground">{p.body}</p>
-              <ul className="mt-auto flex flex-col gap-2">
-                {p.examples.map((e) => (
-                  <li key={e.label} className="flex items-center gap-3 rounded-2xl bg-bg/60 p-3 ring-1 ring-line">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface-2">
-                      <CategoryIcon category={e.cat} kind={p.kind} className="size-4 text-lime" />
+            <article key={p.title} className="py-9 lg:px-9 lg:first:pl-0 lg:last:pr-0">
+              <p className="text-sm font-medium text-ember">{p.kicker}</p>
+              <h3 className="font-display mt-2 text-5xl text-ink">{p.title}</h3>
+              <p className="mt-3 text-ink-2">{p.body}</p>
+              <ul className="mt-7 flex flex-col gap-3">
+                {p.items.map((item) => (
+                  <li key={item.label} className="flex items-baseline gap-2 text-[0.95rem]">
+                    <span className="text-ink">{item.label}</span>
+                    <span aria-hidden className="leader" />
+                    <span className="font-semibold text-pine tabular-nums">
+                      {formatCents(item.cents)}
+                      {item.suffix ?? ""}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-sm font-semibold">{e.label}</span>
-                    <PricePill cents={e.cents} suffix={"suffix" in e ? e.suffix : undefined} size="sm" />
                   </li>
                 ))}
               </ul>

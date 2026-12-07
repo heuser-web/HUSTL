@@ -19,14 +19,14 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center gap-3 rounded-card border border-dashed border-line-strong px-6 py-10 text-center",
+        "flex flex-col items-center gap-3 rounded-card border border-dashed border-rule-strong px-6 py-10 text-center",
         className,
       )}
     >
       {icon ? (
-        <div className="grid size-14 place-items-center rounded-full bg-surface-2 text-lime [&_svg]:size-6">{icon}</div>
+        <div className="grid size-14 place-items-center rounded-full bg-sunk text-ink [&_svg]:size-6">{icon}</div>
       ) : null}
-      <h3 className="text-lg font-bold text-balance">{title}</h3>
+      <h3 className="font-display text-2xl text-balance">{title}</h3>
       {body ? <p className="max-w-xs text-sm text-pretty text-muted-foreground">{body}</p> : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
@@ -35,8 +35,8 @@ export function EmptyState({
 
 /** Error state with an optional retry action. */
 export function ErrorState({
-  title = "that didn't load",
-  body = "probably us, not you. give it another shot.",
+  title = "That didn't load",
+  body = "Probably us, not you. Give it another shot.",
   action,
   className,
 }: {
@@ -49,14 +49,14 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-center gap-3 rounded-card bg-danger/8 px-6 py-10 text-center ring-1 ring-danger/25",
+        "flex flex-col items-center gap-3 rounded-card bg-danger/5 px-6 py-10 text-center ring-1 ring-danger/20",
         className,
       )}
     >
       <div className="grid size-14 place-items-center rounded-full bg-danger/15 text-danger">
         <AlertTriangle aria-hidden className="size-6" />
       </div>
-      <h3 className="text-lg font-bold">{title}</h3>
+      <h3 className="font-display text-2xl">{title}</h3>
       <p className="max-w-xs text-sm text-muted-foreground">{body}</p>
       {action ? <div className="mt-2">{action}</div> : null}
     </div>

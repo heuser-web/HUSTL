@@ -5,7 +5,6 @@ import { HowItWorks } from "@/components/marketing/how-it-works"
 import { Pillars } from "@/components/marketing/pillars"
 import { SiteFooter } from "@/components/marketing/site-footer"
 import { SiteHeader } from "@/components/marketing/site-header"
-import { Ticker } from "@/components/marketing/ticker"
 import { Trust } from "@/components/marketing/trust"
 import { WaitlistSection } from "@/components/marketing/waitlist-section"
 
@@ -15,7 +14,6 @@ export default function LandingPage() {
       <SiteHeader />
       <main id="main">
         <Hero />
-        <Ticker />
         <HowItWorks />
         <Pillars />
         <Trust />

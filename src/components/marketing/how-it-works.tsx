@@ -1,48 +1,38 @@
-import { MessageCircle, PenLine, PartyPopper } from "lucide-react"
-
 const STEPS = [
   {
-    n: "01",
-    title: "post",
-    body: "say what you need in plain english. we turn it into a clean post with a fair price.",
-    icon: PenLine,
+    title: "Post it",
+    body: "Say what you need in plain English. We turn it into a clean post and suggest a fair price based on similar jobs.",
   },
   {
-    n: "02",
-    title: "match",
-    body: "verified students on your campus see it, offer a price or tap accept. chat right in the app.",
-    icon: MessageCircle,
+    title: "Get matched",
+    body: "Verified students on your campus see it. They accept, or offer a different price. You chat in the app, no numbers swapped.",
   },
   {
-    n: "03",
-    title: "done",
-    body: "they finish, you confirm, money moves. both of you leave a review. that's it.",
-    icon: PartyPopper,
+    title: "Done",
+    body: "They finish, you confirm, the money moves. Then you both leave a review, so the next person knows who's good.",
   },
 ]
 
 export function HowItWorks() {
   return (
-    <section id="how" className="scroll-mt-20 px-4 py-20 sm:px-6 lg:py-28">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="font-display text-[clamp(3rem,10vw,6rem)]">
-          post <span className="text-lime">→</span> match <span className="text-lime">→</span> done
-        </h2>
-        <p className="mt-4 max-w-lg text-lg text-muted-foreground">
-          from &quot;who has a truck&quot; to &quot;done&quot; without a single group chat.
-        </p>
-        <ol className="mt-12 grid gap-4 md:grid-cols-3">
-          {STEPS.map((s) => (
-            <li key={s.n} className="relative overflow-hidden rounded-card bg-surface p-7 ring-1 ring-line">
-              <span aria-hidden className="absolute -top-3 -right-1 font-display text-[7rem] text-surface-3">
-                {s.n}
+    <section id="how" className="scroll-mt-20 border-t border-rule">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
+        <div>
+          <p className="label-caps text-muted-foreground">How it works</p>
+          <h2 className="font-display mt-4 text-[clamp(2.6rem,7vw,4.25rem)] text-ink">
+            From “who has a truck?” to <em className="text-ember">done.</em>
+          </h2>
+          <p className="mt-5 max-w-sm text-ink-2">No group chats, no buried Instagram stories, no strangers.</p>
+        </div>
+        <ol className="divide-y divide-rule border-y border-rule">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="grid grid-cols-[3rem_1fr] gap-x-4 py-7 sm:grid-cols-[4.5rem_1fr]">
+              <span aria-hidden className="font-display text-5xl text-ember sm:text-6xl">
+                {i + 1}
               </span>
-              <div className="relative flex flex-col gap-4">
-                <span className="grid size-12 place-items-center rounded-2xl bg-lime text-bg">
-                  <s.icon aria-hidden className="size-6" />
-                </span>
-                <h3 className="font-display text-4xl">{s.title}</h3>
-                <p className="text-muted-foreground">{s.body}</p>
+              <div>
+                <h3 className="text-xl font-semibold text-ink">{s.title}</h3>
+                <p className="mt-2 max-w-md leading-relaxed text-ink-2">{s.body}</p>
               </div>
             </li>
           ))}

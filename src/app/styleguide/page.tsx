@@ -16,24 +16,24 @@ import { FeedbackDemo, FormDemo, NavDemo, PopInDemo, StatesDemo, TabsDemo } from
 export const metadata: Metadata = { title: "Styleguide", robots: { index: false, follow: false } }
 
 const COLORS = [
-  { name: "--bg", hex: "#0B0B0F", use: "App background", swatch: "bg-bg ring-1 ring-line-strong" },
-  { name: "--surface", hex: "#1C1C24", use: "Cards", swatch: "bg-surface" },
-  { name: "--surface-2", hex: "#24242E", use: "Inputs, chips", swatch: "bg-surface-2" },
-  { name: "--lime", hex: "#C8FF2E", use: "Primary actions, prices, logo", swatch: "bg-lime" },
-  { name: "--purple", hex: "#7B5CFF", use: "Accent fills, the “need help” side", swatch: "bg-purple" },
-  { name: "--purple-deep", hex: "#6A48FF", use: "Purple buttons (white text 4.8:1)", swatch: "bg-purple-deep" },
-  { name: "--purple-text", hex: "#A48FFF", use: "Small purple text (6.4:1)", swatch: "bg-purple-text" },
-  { name: "--text", hex: "#F5F5F0", use: "Primary text", swatch: "bg-text" },
-  { name: "--muted", hex: "#9A9AA6", use: "Secondary text (6.1:1 on surface)", swatch: "bg-[#9A9AA6]" },
-  { name: "--navy", hex: "#10204A", use: "Occasional accent block", swatch: "bg-navy" },
-  { name: "--danger", hex: "#FF5C5C", use: "Errors, destructive", swatch: "bg-danger" },
-  { name: "--warning", hex: "#FFB84D", use: "Needs attention", swatch: "bg-warning" },
+  { name: "--paper", hex: "#F4EFE6", use: "Page background", swatch: "bg-paper" },
+  { name: "--card", hex: "#FBF8F2", use: "Raised surfaces", swatch: "bg-card" },
+  { name: "--sunk", hex: "#EAE3D6", use: "Chips, bands, hover", swatch: "bg-sunk" },
+  { name: "--rule", hex: "#D9D1C3", use: "Hairlines", swatch: "bg-rule" },
+  { name: "--ink", hex: "#1A1712", use: "Text, primary actions (15.6:1)", swatch: "bg-ink" },
+  { name: "--ink-2", hex: "#3F3A33", use: "Body copy (9.8:1)", swatch: "bg-ink-2" },
+  { name: "--muted", hex: "#655D52", use: "Secondary text (5.7:1)", swatch: "bg-[#655d52]" },
+  { name: "--ember", hex: "#A8361F", use: "The one accent (5.7:1)", swatch: "bg-ember" },
+  { name: "--ember-soft", hex: "#F6DDD3", use: "Urgent chips, notices", swatch: "bg-ember-soft" },
+  { name: "--pine", hex: "#235140", use: "Money: prices, payouts (7.9:1)", swatch: "bg-pine" },
+  { name: "--pine-soft", hex: "#DCE6DE", use: "Paid, success", swatch: "bg-pine-soft" },
+  { name: "--warn", hex: "#8A5A00", use: "Needs your attention", swatch: "bg-warn" },
 ]
 
 const SAMPLE_TASKS: TaskCardData[] = [
   {
     id: "sg-1",
-    title: "help me move a couch from Argenta to an apt off Virginia St",
+    title: "Help me move a couch from Argenta to an apartment off Virginia St",
     category: "moving",
     priceCents: 4000,
     urgency: "today",
@@ -43,7 +43,7 @@ const SAMPLE_TASKS: TaskCardData[] = [
   },
   {
     id: "sg-2",
-    title: "grab my food from the Student Union, stuck in lab",
+    title: "Grab my food from the Student Union, stuck in lab",
     category: "food_runs",
     priceCents: 1000,
     urgency: "asap",
@@ -56,8 +56,8 @@ const SAMPLE_TASKS: TaskCardData[] = [
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-6 border-t border-line py-10">
-      <h2 id={`${id}-h`} className="mb-6 font-display text-4xl text-text">
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-6 border-t border-rule py-12">
+      <h2 id={`${id}-h`} className="font-display mb-8 text-4xl text-ink">
         {title}
       </h2>
       {children}
@@ -67,19 +67,21 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 export default function StyleguidePage() {
   return (
-    <main id="main" className="mx-auto max-w-5xl px-4 pb-24 sm:px-6">
-      <header className="flex flex-col gap-3 py-10">
+    <main id="main" className="mx-auto max-w-5xl px-5 pb-24 sm:px-8">
+      <header className="flex flex-col gap-4 py-12">
         <Logo size="xl" as="h1" />
-        <p className="text-lg text-muted-foreground">design system · every token and component, in one place.</p>
+        <p className="max-w-xl text-lg text-ink-2">
+          The HUSTL design system: warm paper, ink type, one red accent and pine green for money. No neon, no glow.
+        </p>
       </header>
 
-      <Section id="color" title="color">
+      <Section id="color" title="Color">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {COLORS.map((c) => (
-            <li key={c.name} className="flex items-center gap-4 rounded-3xl bg-surface p-3 ring-1 ring-line">
-              <span className={`size-14 shrink-0 rounded-2xl ring-1 ring-line-strong ${c.swatch}`} />
+            <li key={c.name} className="flex items-center gap-4 rounded-2xl bg-card p-3 ring-1 ring-rule">
+              <span className={`size-14 shrink-0 rounded-xl ring-1 ring-rule-strong/60 ${c.swatch}`} />
               <span className="min-w-0">
-                <code className="block text-sm font-semibold">{c.name}</code>
+                <code className="block text-sm font-semibold text-ink">{c.name}</code>
                 <span className="block text-xs text-muted-foreground">
                   {c.hex} · {c.use}
                 </span>
@@ -89,42 +91,49 @@ export default function StyleguidePage() {
         </ul>
       </Section>
 
-      <Section id="type" title="type">
-        <div className="flex flex-col gap-6">
+      <Section id="type" title="Type">
+        <div className="flex flex-col gap-10">
           <div>
-            <p className="mb-2 text-xs font-semibold text-muted-foreground">Anton · display, all caps, tight</p>
-            <p className="font-display text-7xl">your campus.</p>
-            <p className="font-display text-5xl text-lime">on demand.</p>
-            <p className="font-display text-3xl">post → match → done</p>
+            <p className="label-caps mb-3 text-muted-foreground">Fraunces · display</p>
+            <p className="font-display text-7xl text-ink">
+              Your campus, <em className="text-ember">on demand.</em>
+            </p>
+            <p className="font-display mt-4 text-4xl text-ink">Whatever the week throws at you.</p>
           </div>
           <div className="grid gap-2">
-            <p className="mb-1 text-xs font-semibold text-muted-foreground">Inter · 400 / 500 / 600 / 700 / 900</p>
-            <p className="text-lg font-normal">400 · couch won&apos;t fit in the uber? post it.</p>
-            <p className="text-lg font-medium">500 · couch won&apos;t fit in the uber? post it.</p>
-            <p className="text-lg font-semibold">600 · couch won&apos;t fit in the uber? post it.</p>
-            <p className="text-lg font-bold">700 · couch won&apos;t fit in the uber? post it.</p>
-            <p className="text-lg font-black">900 · couch won&apos;t fit in the uber? post it.</p>
-            <p className="text-muted-foreground">muted · secondary text sits here.</p>
+            <p className="label-caps mb-1 text-muted-foreground">Inter · 400 / 500 / 600 / 700</p>
+            <p className="text-lg font-normal text-ink">400 · Couch won&apos;t fit in the Uber? Post it.</p>
+            <p className="text-lg font-medium text-ink">500 · Couch won&apos;t fit in the Uber? Post it.</p>
+            <p className="text-lg font-semibold text-ink">600 · Couch won&apos;t fit in the Uber? Post it.</p>
+            <p className="text-lg font-bold text-ink">700 · Couch won&apos;t fit in the Uber? Post it.</p>
+            <p className="text-ink-2">Body copy sits in ink-2.</p>
+            <p className="text-muted-foreground">Secondary text sits in muted.</p>
+            <p className="label-caps text-ink">Small caps label</p>
+          </div>
+          <div>
+            <p className="label-caps mb-3 text-muted-foreground">Anton · wordmark only</p>
+            <Logo size="lg" />
           </div>
         </div>
       </Section>
 
-      <Section id="shape" title="shape">
-        <div className="flex flex-wrap items-end gap-4">
-          <div className="grid size-28 place-items-center rounded-card bg-surface text-xs ring-1 ring-line">
-            card 26px
+      <Section id="shape" title="Shape">
+        <div className="flex flex-wrap items-end gap-4 text-xs text-ink-2">
+          <div className="grid size-28 place-items-center rounded-card bg-card ring-1 ring-rule">card 24px</div>
+          <div className="grid size-28 place-items-center rounded-[20px] bg-card ring-1 ring-rule">sheet 20px</div>
+          <div className="grid size-28 place-items-center rounded-xl bg-sunk">input 17px</div>
+          <div className="grid h-11 place-items-center rounded-full bg-sunk px-6">pill · full</div>
+          <div className="flex w-64 items-baseline gap-2 text-sm text-ink">
+            Leader line <span className="leader" /> <span className="font-semibold text-pine">$40</span>
           </div>
-          <div className="grid size-28 place-items-center rounded-3xl bg-surface text-xs ring-1 ring-line">3xl</div>
-          <div className="grid size-28 place-items-center rounded-2xl bg-surface-2 text-xs">input 2xl</div>
-          <div className="grid h-11 place-items-center rounded-full bg-surface-2 px-6 text-xs">pill · full</div>
         </div>
       </Section>
 
-      <Section id="buttons" title="buttons">
+      <Section id="buttons" title="Buttons">
         <div className="flex flex-col gap-5">
           <div className="flex flex-wrap items-center gap-3">
             <Button>Primary</Button>
-            <Button variant="purple">Purple</Button>
+            <Button variant="ember">Ember</Button>
             <Button variant="secondary">Secondary</Button>
             <Button variant="outline">Outline</Button>
             <Button variant="ghost">Ghost</Button>
@@ -144,11 +153,11 @@ export default function StyleguidePage() {
         </div>
       </Section>
 
-      <Section id="forms" title="forms">
+      <Section id="forms" title="Forms">
         <FormDemo />
       </Section>
 
-      <Section id="pills" title="pills & badges">
+      <Section id="pills" title="Pills & badges">
         <div className="flex flex-col gap-5">
           <div className="flex flex-wrap items-center gap-3">
             <PricePill cents={4000} size="lg" />
@@ -163,30 +172,30 @@ export default function StyleguidePage() {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge>.edu Verified</Badge>
-            <Badge variant="purple">Top Rated</Badge>
-            <Badge variant="secondary">Fast Responder</Badge>
+            <Badge>Verified</Badge>
+            <Badge variant="pine">Top Rated</Badge>
+            <Badge variant="ember">Fast Responder</Badge>
             <Badge variant="outline">New Hustler</Badge>
           </div>
         </div>
       </Section>
 
-      <Section id="icons" title="categories">
-        <div className="grid gap-6 md:grid-cols-3">
+      <Section id="icons" title="Categories">
+        <div className="grid gap-8 md:grid-cols-3">
           {[
             { title: "Tasks", list: TASK_CATEGORIES, kind: "task" as const },
             { title: "Services", list: SERVICE_CATEGORIES, kind: "service" as const },
             { title: "Market", list: LISTING_CATEGORIES, kind: "listing" as const },
           ].map((group) => (
             <div key={group.title}>
-              <h3 className="mb-3 text-sm font-bold text-muted-foreground">{group.title}</h3>
-              <ul className="flex flex-col gap-2">
+              <h3 className="label-caps mb-3 text-muted-foreground">{group.title}</h3>
+              <ul className="divide-y divide-rule border-y border-rule">
                 {group.list.map((c) => (
-                  <li key={c.key} className="flex items-center gap-3 rounded-2xl bg-surface p-2.5 ring-1 ring-line">
-                    <span className="grid size-9 place-items-center rounded-xl bg-surface-2">
-                      <CategoryIcon category={c.key} kind={group.kind} className="size-4 text-lime" />
+                  <li key={c.key} className="flex items-center gap-3 py-2.5">
+                    <span className="grid size-9 place-items-center rounded-xl bg-sunk text-ink">
+                      <CategoryIcon category={c.key} kind={group.kind} className="size-4" />
                     </span>
-                    <span className="text-sm font-semibold">{c.label}</span>
+                    <span className="text-sm font-medium text-ink">{c.label}</span>
                     <span className="ml-auto truncate text-xs text-muted-foreground">{c.blurb}</span>
                   </li>
                 ))}
@@ -196,7 +205,7 @@ export default function StyleguidePage() {
         </div>
       </Section>
 
-      <Section id="avatars" title="avatars">
+      <Section id="avatars" title="Avatars">
         <div className="flex flex-wrap items-center gap-3">
           {["Jordan Rivers", "Priya Shah", "Marcus Tran", "Ava Lopez", "Sam Okafor", "Lee Kim"].map((n, i) => (
             <UserAvatar key={n} name={n} size={[56, 48, 44, 40, 36, 32][i]} />
@@ -207,18 +216,18 @@ export default function StyleguidePage() {
         </p>
       </Section>
 
-      <Section id="cards" title="cards & motion">
+      <Section id="cards" title="Cards & motion">
         <PopInDemo tasks={SAMPLE_TASKS} />
       </Section>
 
-      <Section id="tabs" title="tabs">
+      <Section id="tabs" title="Tabs">
         <TabsDemo />
       </Section>
 
-      <Section id="loading" title="loading">
+      <Section id="loading" title="Loading">
         <div className="grid gap-4 md:grid-cols-2">
           <FeedCardSkeleton />
-          <div className="rounded-card bg-surface px-5 py-2 ring-1 ring-line">
+          <div className="rounded-card bg-card px-5 py-2 ring-1 ring-rule">
             <ListRowSkeleton />
             <ListRowSkeleton />
             <ListRowSkeleton />
@@ -227,15 +236,15 @@ export default function StyleguidePage() {
         <p className="mt-3 text-sm text-muted-foreground">Skeletons, never spinners.</p>
       </Section>
 
-      <Section id="states" title="empty & error">
+      <Section id="states" title="Empty & error">
         <StatesDemo />
       </Section>
 
-      <Section id="feedback" title="feedback">
+      <Section id="feedback" title="Feedback">
         <FeedbackDemo />
       </Section>
 
-      <Section id="nav" title="navigation">
+      <Section id="nav" title="Navigation">
         <NavDemo />
       </Section>
     </main>

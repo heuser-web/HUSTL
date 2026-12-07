@@ -25,16 +25,16 @@ pnpm db:reset                   # applies migrations and seeds UNR
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` | Dev server |
-| `pnpm build` / `pnpm start` | Production build / serve it |
-| `pnpm check` | Lint + typecheck + tests (what CI runs first) |
-| `pnpm test` | Unit tests and database tests. The database tests run every migration in an in-process Postgres (PGlite), no Docker needed |
-| `pnpm test:e2e` | Playwright on a 390px phone and a desktop viewport, including axe accessibility scans |
-| `pnpm db:reset` | Reset the local database and reseed |
-| `pnpm db:types` | Regenerate TypeScript types from the local database |
-| `pnpm icons` | Regenerate app icons and the OG image from the Anton/Inter glyph outlines |
+| Command                     | What it does                                                                                                               |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                  | Dev server                                                                                                                 |
+| `pnpm build` / `pnpm start` | Production build / serve it                                                                                                |
+| `pnpm check`                | Lint + typecheck + tests (what CI runs first)                                                                              |
+| `pnpm test`                 | Unit tests and database tests. The database tests run every migration in an in-process Postgres (PGlite), no Docker needed |
+| `pnpm test:e2e`             | Playwright on a 390px phone and a desktop viewport, including axe accessibility scans                                      |
+| `pnpm db:reset`             | Reset the local database and reseed                                                                                        |
+| `pnpm db:types`             | Regenerate TypeScript types from the local database                                                                        |
+| `pnpm icons`                | Regenerate app icons and the OG image from the Anton/Inter glyph outlines                                                  |
 
 ## Where things live
 
@@ -62,8 +62,8 @@ tests/e2e             Playwright
 
 ## Build status
 
-| Phase | Status |
-| --- | --- |
-| 0 Foundation | Done, except running the real Supabase stack locally |
-| Landing page (from Phase 7) | Built early |
-| 1 Auth & campuses | Next |
+| Phase                       | Status                                               |
+| --------------------------- | ---------------------------------------------------- |
+| 0 Foundation                | Done, except running the real Supabase stack locally |
+| Landing page (from Phase 7) | Built early                                          |
+| 1 Auth & campuses           | Next                                                 |

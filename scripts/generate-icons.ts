@@ -14,11 +14,11 @@ const BRAND = join(ROOT, "public", "brand")
 mkdirSync(OUT, { recursive: true })
 mkdirSync(BRAND, { recursive: true })
 
-const BG = "#0B0B0F"
-const LIME = "#C8FF2E"
-const TEXT = "#F5F5F0"
-const MUTED = "#9A9AA6"
-const PURPLE = "#7B5CFF"
+const PAPER = "#F4EFE6"
+const INK = "#1A1712"
+const INK_2 = "#3F3A33"
+const MUTED = "#655D52"
+const EMBER = "#A8361F"
 
 function loadFont(path: string) {
   const buf = readFileSync(join(ROOT, "node_modules", path))
@@ -98,8 +98,8 @@ function squareSvg(size: number, { radius, inner, mark }: { radius: number; inne
       ? textPath(anton, "HUSTL", { cx: c, cy: c, width: size * inner })
       : textPath(anton, "H", { cx: c, cy: c, height: size * inner })
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-  <rect width="${size}" height="${size}" rx="${radius}" fill="${BG}"/>
-  <path d="${glyph.d}" fill="${LIME}"/>
+  <rect width="${size}" height="${size}" rx="${radius}" fill="${INK}"/>
+  <path d="${glyph.d}" fill="${PAPER}"/>
 </svg>`
 }
 
@@ -131,24 +131,20 @@ async function main() {
   const word = textPath(anton, "HUSTL", { cx: 300, cy: 150, width: 560 })
   writeFileSync(
     join(BRAND, "hustl-wordmark.svg"),
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${Math.floor(150 - word.h / 2 - 20)} 600 ${Math.ceil(word.h + 40)}" role="img" aria-label="HUSTL"><path d="${word.d}" fill="${LIME}"/></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${Math.floor(150 - word.h / 2 - 20)} 600 ${Math.ceil(word.h + 40)}" role="img" aria-label="HUSTL"><path d="${word.d}" fill="${INK}"/></svg>`,
   )
   console.log("wrote brand/hustl-wordmark.svg")
 
   // Open Graph image 1200x630.
-  const ogWord = textPath(anton, "HUSTL", { cx: 600, cy: 250, width: 820 })
-  const tag = textPath(interBold, "Your campus. On demand.", { cx: 600, cy: 455, height: 46 })
-  const sub = textPath(interBold, "verified .edu students only", { cx: 600, cy: 530, height: 24 })
+  const ogWord = textPath(anton, "HUSTL", { cx: 600, cy: 260, width: 620 })
+  const tag = textPath(interBold, "Your campus, on demand.", { cx: 600, cy: 470, height: 40 })
+  const sub = textPath(interBold, "Verified .edu students only", { cx: 600, cy: 515, height: 20 })
   const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <radialGradient id="g1" cx="0.12" cy="0.1" r="0.6"><stop offset="0" stop-color="${PURPLE}" stop-opacity="0.45"/><stop offset="1" stop-color="${PURPLE}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g2" cx="0.92" cy="0.95" r="0.55"><stop offset="0" stop-color="${LIME}" stop-opacity="0.22"/><stop offset="1" stop-color="${LIME}" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="${BG}"/>
-  <rect width="1200" height="630" fill="url(#g1)"/>
-  <rect width="1200" height="630" fill="url(#g2)"/>
-  <path d="${ogWord.d}" fill="${LIME}"/>
-  <path d="${tag.d}" fill="${TEXT}"/>
+  <rect width="1200" height="630" fill="${PAPER}"/>
+  <rect x="80" y="80" width="1040" height="470" rx="28" fill="none" stroke="#D9D1C3" stroke-width="2"/>
+  <path d="${ogWord.d}" fill="${INK}"/>
+  <rect x="560" y="420" width="80" height="4" rx="2" fill="${EMBER}"/>
+  <path d="${tag.d}" fill="${INK_2}"/>
   <path d="${sub.d}" fill="${MUTED}"/>
 </svg>`
   await sharp(Buffer.from(og))

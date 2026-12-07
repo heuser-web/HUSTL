@@ -24,7 +24,7 @@ test.describe("landing page", () => {
   test("shows the hero, the main CTA and every section", async ({ page }) => {
     await page.goto("/")
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/your campus/i)
-    await expect(page.getByRole("link", { name: /get in with your \.edu/i })).toHaveAttribute("href", "/sign-in")
+    await expect(page.getByRole("link", { name: /join with your \.edu/i })).toHaveAttribute("href", "/sign-in")
     for (const id of ["how", "safety", "earn", "faq", "waitlist"]) {
       await expect(page.locator(`#${id}`)).toBeAttached()
     }
@@ -32,10 +32,10 @@ test.describe("landing page", () => {
 
   test("waitlist form validates on the client before submitting", async ({ page }) => {
     await page.goto("/#waitlist")
-    await page.getByLabel("your email").fill("not-an-email")
+    await page.getByLabel("Your email").fill("not-an-email")
     await page.getByRole("button", { name: /put me on the list/i }).click()
-    await expect(page.getByText("that email doesn't look right")).toBeVisible()
-    await expect(page.getByText("what school are you at?")).toBeVisible()
+    await expect(page.getByText("That email doesn't look right")).toBeVisible()
+    await expect(page.getByText("What school are you at?")).toBeVisible()
   })
 
   test("has no serious accessibility violations", async ({ page }) => {
@@ -47,14 +47,14 @@ test.describe("styleguide", () => {
   test("renders every section", async ({ page }) => {
     await page.goto("/styleguide")
     for (const name of [
-      "color",
-      "type",
-      "buttons",
-      "forms",
-      "pills & badges",
-      "loading",
-      "empty & error",
-      "navigation",
+      "Color",
+      "Type",
+      "Buttons",
+      "Forms",
+      "Pills & badges",
+      "Loading",
+      "Empty & error",
+      "Navigation",
     ]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible()
     }

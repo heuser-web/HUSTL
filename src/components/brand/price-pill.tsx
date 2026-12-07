@@ -1,7 +1,7 @@
 import { cn } from "cn"
 import { formatCents } from "@/lib/money"
 
-/** Lime pill with dark text. Prices are always shown this way. */
+/** Price tag. Money is always pine green, set in tabular figures. */
 export function PricePill({
   cents,
   suffix,
@@ -17,7 +17,7 @@ export function PricePill({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center rounded-full bg-lime font-bold text-bg tabular-nums",
+        "inline-flex shrink-0 items-center rounded-full bg-pine font-semibold text-paper tabular-nums",
         size === "sm" && "h-6 px-2.5 text-xs",
         size === "md" && "h-8 px-3.5 text-sm",
         size === "lg" && "h-11 px-5 text-lg",
@@ -25,7 +25,7 @@ export function PricePill({
       )}
     >
       {formatCents(cents)}
-      {suffix ? <span className="ml-0.5 font-semibold opacity-70">{suffix}</span> : null}
+      {suffix ? <span className="ml-0.5 font-medium opacity-80">{suffix}</span> : null}
     </span>
   )
 }

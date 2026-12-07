@@ -1,14 +1,8 @@
 import { cn } from "cn"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
-const GRADIENTS = [
-  "from-lime to-[#7dd321]",
-  "from-purple to-[#4b2fd6]",
-  "from-[#4dd8ff] to-purple",
-  "from-[#ffb84d] to-[#ff5c8a]",
-  "from-lime to-[#4dd8ff]",
-  "from-[#ff5c8a] to-purple",
-]
+// Muted, paper-friendly fills. Ink initials on every one are 10:1 or better.
+const FILLS = ["bg-[#e8d5c4]", "bg-[#d6e2d3]", "bg-[#ecd5cf]", "bg-[#d5dce6]", "bg-[#eadfc0]", "bg-[#ddd6e6]"]
 
 function hash(input: string): number {
   let h = 0
@@ -23,7 +17,7 @@ function initials(name: string): string {
   return (first + last).toUpperCase()
 }
 
-/** Avatar with a deterministic gradient + initials fallback (never a stock photo). */
+/** Avatar with a deterministic muted fill + initials fallback (never a stock photo). */
 export function UserAvatar({
   name,
   src,
@@ -35,14 +29,11 @@ export function UserAvatar({
   size?: number
   className?: string
 }) {
-  const gradient = GRADIENTS[hash(name) % GRADIENTS.length]
+  const fill = FILLS[hash(name) % FILLS.length]
   return (
     <Avatar className={cn("shrink-0", className)} style={{ width: size, height: size }}>
       {src ? <AvatarImage src={src} alt="" /> : null}
-      <AvatarFallback
-        className={cn("bg-gradient-to-br font-bold text-bg", gradient)}
-        style={{ fontSize: Math.round(size * 0.38) }}
-      >
+      <AvatarFallback className={cn("font-semibold text-ink", fill)} style={{ fontSize: Math.round(size * 0.38) }}>
         <span aria-hidden>{initials(name)}</span>
         <span className="sr-only">{name}</span>
       </AvatarFallback>

@@ -2,53 +2,52 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const FAQ = [
   {
-    q: "who can join?",
-    a: "anyone with a .edu email from a school HUSTL is live at. right now that's the University of Nevada, Reno, and subdomains like student.unr.edu count. more campuses soon.",
+    q: "Who can join?",
+    a: "Anyone with a .edu email from a school HUSTL is live at. Right now that's the University of Nevada, Reno, and subdomains like student.unr.edu count. More campuses soon.",
   },
   {
-    q: "what does it cost?",
-    a: "joining is free. when you book or buy in-app there's an 8% service fee on top of the price. people earning keep 100% of their price.",
+    q: "What does it cost?",
+    a: "Joining is free. When you book or buy in the app there's an 8% service fee on top of the price. People earning keep 100% of their price.",
   },
   {
-    q: "how do payments work?",
-    a: "you pay when someone accepts your task or booking. we hold the money until you confirm the job is done, then release it. if you don't respond within 48 hours of them marking it done, it releases automatically.",
+    q: "How do payments work?",
+    a: "You pay when someone accepts your task or booking. We hold the money until you confirm the job is done, then release it. If you don't respond within 48 hours of them marking it done, it releases automatically.",
   },
   {
-    q: "what can't I post?",
-    a: "no doing someone's assignments or exams (tutoring is fine), no alcohol, drugs or weapons, and nothing illegal. every post is checked before it goes live.",
+    q: "What can't I post?",
+    a: "No doing someone's assignments or exams (tutoring is fine), no alcohol, drugs or weapons, and nothing illegal. Every post is checked before it goes live.",
   },
   {
-    q: "is meeting up safe?",
-    a: "meet at public campus spots like the Student Union or the Knowledge Center, share your trip with a friend, and keep your chats on HUSTL. you never need to give out your number.",
+    q: "Is meeting up safe?",
+    a: "Meet at busy campus spots like the Student Union or the Knowledge Center, share your plans with a friend, and keep your chats on HUSTL. You never need to give out your number.",
   },
   {
-    q: "can I pay cash for marketplace stuff?",
-    a: "yes. sellers can allow cash at meetup. paying in-app is the protected option: your money is held until you confirm pickup.",
+    q: "Can I pay cash for marketplace stuff?",
+    a: "Yes, if the seller allows it. Paying in the app is the protected option: your money is held until you confirm pickup.",
   },
   {
-    q: "my school isn't on here.",
-    a: "join the waitlist below. we open campuses where students ask the loudest.",
+    q: "My school isn't on here.",
+    a: "Join the waitlist below. We open campuses where students ask the loudest.",
   },
 ]
 
 export function Faq() {
   return (
-    <section id="faq" className="scroll-mt-20 px-4 py-20 sm:px-6 lg:py-28">
-      <div className="mx-auto max-w-3xl">
-        <h2 className="font-display text-[clamp(3rem,10vw,6rem)]">
-          questions<span className="text-lime">?</span>
-        </h2>
-        <Accordion type="single" collapsible className="mt-10 flex flex-col gap-2">
+    <section id="faq" className="scroll-mt-20 border-t border-rule">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
+        <div>
+          <p className="label-caps text-muted-foreground">FAQ</p>
+          <h2 className="font-display mt-4 text-[clamp(2.6rem,7vw,4.25rem)] text-ink">Questions, answered.</h2>
+        </div>
+        <Accordion type="single" collapsible className="border-t border-rule">
           {FAQ.map((item, i) => (
-            <AccordionItem
-              key={item.q}
-              value={`q-${i}`}
-              className="rounded-3xl border-0 bg-surface px-5 ring-1 ring-line data-[state=open]:ring-line-strong"
-            >
-              <AccordionTrigger className="min-h-14 text-left text-base font-bold hover:no-underline">
+            <AccordionItem key={item.q} value={`q-${i}`} className="border-b border-rule">
+              <AccordionTrigger className="min-h-16 items-center py-5 text-left text-lg font-medium text-ink hover:no-underline">
                 {item.q}
               </AccordionTrigger>
-              <AccordionContent className="pb-5 text-[0.95rem] text-muted-foreground">{item.a}</AccordionContent>
+              <AccordionContent className="max-w-xl pb-6 text-base leading-relaxed text-ink-2">
+                {item.a}
+              </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

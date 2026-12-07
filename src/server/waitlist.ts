@@ -20,11 +20,11 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
       const key = issue.path[0]
       if ((key === "email" || key === "schoolName") && !fieldErrors[key]) fieldErrors[key] = issue.message
     }
-    return { status: "error", message: "fix the highlighted fields", fieldErrors }
+    return { status: "error", message: "Fix the highlighted fields.", fieldErrors }
   }
 
   if (!hasSupabaseEnv()) {
-    return { status: "error", message: "the waitlist is down for a sec. try again soon." }
+    return { status: "error", message: "The waitlist is down for a moment. Try again soon." }
   }
 
   const supabase = await createSupabaseServerClient()
@@ -36,10 +36,10 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
     p_source: "landing",
   })
   if (error) {
-    return { status: "error", message: "couldn't save that. try again in a minute." }
+    return { status: "error", message: "Couldn't save that. Try again in a minute." }
   }
   return {
     status: "success",
-    message: `you're on the list. we'll hit you up when HUSTL lands at ${parsed.data.schoolName}.`,
+    message: `You're on the list. We'll email you when HUSTL opens at ${parsed.data.schoolName}.`,
   }
 }

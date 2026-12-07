@@ -25,21 +25,21 @@ export function TaskCard({ task, href, className }: { task: TaskCardData; href?:
   const body = (
     <article
       className={cn(
-        "group relative flex flex-col gap-3.5 rounded-card bg-surface p-5 ring-1 ring-line transition-[box-shadow,transform] duration-200",
-        href && "focus-within:ring-lime hover:-translate-y-0.5 hover:ring-line-strong",
+        "group relative flex flex-col gap-4 rounded-card bg-card p-5 ring-1 ring-rule transition-[box-shadow,transform] duration-200",
+        href && "hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-18px_rgb(26_23_18/0.35)] hover:ring-rule-strong",
         className,
       )}
     >
       <header className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <UserAvatar name={task.poster.name} src={task.poster.avatarUrl} size={44} />
+          <UserAvatar name={task.poster.name} src={task.poster.avatarUrl} size={40} />
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold">{task.poster.name}</p>
+            <p className="truncate text-sm font-semibold text-ink">{task.poster.name}</p>
             <p className="flex items-center gap-1 text-xs text-muted-foreground">
               {task.poster.rating ? (
                 <>
-                  <Star aria-hidden className="size-3 fill-lime text-lime" />
-                  <span className="text-text">{task.poster.rating.toFixed(1)}</span>
+                  <Star aria-hidden className="size-3 fill-ink text-ink" />
+                  <span className="font-medium text-ink">{task.poster.rating.toFixed(1)}</span>
                   <span>({task.poster.ratingCount ?? 0})</span>
                   <span aria-hidden>·</span>
                 </>
@@ -51,23 +51,25 @@ export function TaskCard({ task, href, className }: { task: TaskCardData; href?:
         <PricePill cents={task.priceCents} />
       </header>
 
-      <h3 className="text-lg leading-snug font-bold text-balance">{task.title}</h3>
+      <h3 className="font-serif text-[1.3rem] leading-snug font-medium tracking-[-0.015em] text-balance text-ink">
+        {task.title}
+      </h3>
 
-      <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-        <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-surface-2 px-3 text-text">
-          <CategoryIcon category={task.category} className="size-3.5 text-lime" />
+      <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
+        <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-sunk px-3 text-ink">
+          <CategoryIcon category={task.category} className="size-3.5" />
           {labelFor(TASK_CATEGORIES, task.category)}
         </span>
         <span
           className={cn(
             "inline-flex h-7 items-center gap-1.5 rounded-full px-3",
-            urgent ? "bg-purple-text text-bg" : "bg-surface-2 text-text",
+            urgent ? "bg-ember-soft text-ember" : "bg-sunk text-ink",
           )}
         >
           <Clock aria-hidden className="size-3.5" />
           {labelFor(URGENCIES, task.urgency)}
         </span>
-        <span className="inline-flex h-7 min-w-0 items-center gap-1.5 rounded-full bg-surface-2 px-3 text-muted-foreground">
+        <span className="inline-flex h-7 min-w-0 items-center gap-1.5 px-1 text-muted-foreground">
           <MapPin aria-hidden className="size-3.5 shrink-0" />
           <span className="truncate">{task.place}</span>
         </span>
@@ -78,7 +80,7 @@ export function TaskCard({ task, href, className }: { task: TaskCardData; href?:
 
   if (!href) return body
   return (
-    <Link href={href} className="block rounded-card outline-none focus-visible:ring-3 focus-visible:ring-lime">
+    <Link href={href} className="block rounded-card outline-none focus-visible:ring-2 focus-visible:ring-ink">
       {body}
     </Link>
   )

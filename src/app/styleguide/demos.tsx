@@ -24,7 +24,7 @@ export function FormDemo() {
     <form className="grid gap-5 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
       <div className="flex flex-col gap-2">
         <Label htmlFor="sg-title">Title</Label>
-        <Input id="sg-title" placeholder="help me move a couch" />
+        <Input id="sg-title" placeholder="Help me move a couch" />
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="sg-price">Pay</Label>
@@ -54,7 +54,7 @@ export function FormDemo() {
       </div>
       <div className="flex flex-col gap-2 sm:col-span-2">
         <Label htmlFor="sg-desc">Description</Label>
-        <Textarea id="sg-desc" placeholder="it's a 3-seater, there's an elevator, I'll help lift." />
+        <Textarea id="sg-desc" placeholder="It's a 3-seater, there's an elevator, I'll help lift." />
       </div>
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-1 text-sm font-medium">Urgency</legend>
@@ -90,13 +90,13 @@ export function TabsDemo() {
         <TabsTrigger value="market">Market</TabsTrigger>
       </TabsList>
       <TabsContent value="tasks" className="pt-3 text-sm text-muted-foreground">
-        short gigs, right now.
+        Short gigs, right now.
       </TabsContent>
       <TabsContent value="services" className="pt-3 text-sm text-muted-foreground">
-        student pros, real reviews.
+        Student pros, real reviews.
       </TabsContent>
       <TabsContent value="market" className="pt-3 text-sm text-muted-foreground">
-        used stuff, no shipping.
+        Used stuff, no shipping.
       </TabsContent>
     </Tabs>
   )
@@ -106,8 +106,8 @@ export function FeedbackDemo() {
   const [show, setShow] = useState(true)
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <div className="rounded-card bg-surface p-4 ring-1 ring-line">
-        <SuccessBurst show={show} title="task completed" body="$40 released to Jordan. leave a review?" />
+      <div className="rounded-card bg-card p-4 ring-1 ring-rule">
+        <SuccessBurst show={show} title="Task completed" body="$40 released to Jordan. Leave a review?" />
         <div className="flex justify-center pb-2">
           <Button
             variant="secondary"
@@ -117,18 +117,18 @@ export function FeedbackDemo() {
               requestAnimationFrame(() => setShow(true))
             }}
           >
-            <RotateCcw /> replay
+            <RotateCcw /> Replay
           </Button>
         </div>
       </div>
       <div className="flex flex-col gap-3">
-        <Button variant="secondary" onClick={() => toast.success("offer sent. we'll ping you when they answer.")}>
+        <Button variant="secondary" onClick={() => toast.success("Offer sent. We'll ping you when they answer.")}>
           Show success toast
         </Button>
-        <Button variant="secondary" onClick={() => toast.error("couldn't send that. try again?")}>
+        <Button variant="secondary" onClick={() => toast.error("Couldn't send that. Try again?")}>
           Show error toast
         </Button>
-        <Button variant="secondary" onClick={() => toast("keep it on HUSTL for your protection.")}>
+        <Button variant="secondary" onClick={() => toast("Keep it on HUSTL for your protection.")}>
           Show info toast
         </Button>
       </div>
@@ -141,11 +141,11 @@ export function StatesDemo() {
     <div className="grid gap-4 md:grid-cols-2">
       <EmptyState
         icon={<Inbox />}
-        title="no tasks yet"
-        body="couch won't fit in the uber? post it. you'll be first in the feed."
+        title="No tasks yet"
+        body="Couch won't fit in the Uber? Post it. You'll be first in the feed."
         action={<Button>Post a task</Button>}
       />
-      <ErrorState action={<Button variant="secondary">try again</Button>} />
+      <ErrorState action={<Button variant="secondary">Try again</Button>} />
     </div>
   )
 }
@@ -155,7 +155,7 @@ export function PopInDemo({ tasks }: { tasks: TaskCardData[] }) {
   return (
     <div className="flex flex-col gap-3">
       <Button variant="secondary" size="sm" className="self-start" onClick={() => setKey((k) => k + 1)}>
-        <RotateCcw /> replay pop-in
+        <RotateCcw /> Replay pop-in
       </Button>
       <div key={key} className="grid gap-3 md:grid-cols-2">
         {tasks.map((t, i) => (
@@ -171,11 +171,11 @@ export function PopInDemo({ tasks }: { tasks: TaskCardData[] }) {
 export function NavDemo() {
   return (
     <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
-      <div className="hidden overflow-hidden rounded-card ring-1 ring-line lg:block">
+      <div className="hidden overflow-hidden rounded-card ring-1 ring-rule lg:block">
         <SideNav preview campusName="University of Nevada, Reno" />
       </div>
-      <div className="mx-auto w-full max-w-[390px] overflow-hidden rounded-card ring-1 ring-line">
-        <div className="h-40 bg-surface/50 p-4 text-sm text-muted-foreground">390px mobile frame</div>
+      <div className="mx-auto w-full max-w-[390px] overflow-hidden rounded-card ring-1 ring-rule">
+        <div className="h-40 bg-card p-4 text-sm text-muted-foreground">390px mobile frame</div>
         <BottomNav preview unread={3} />
       </div>
     </div>

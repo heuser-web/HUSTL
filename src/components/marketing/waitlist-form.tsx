@@ -25,11 +25,11 @@ export function WaitlistForm({ defaultEmail = "" }: { defaultEmail?: string }) {
 
   if (state.status === "success") {
     return (
-      <div role="status" className="flex items-start gap-3 rounded-3xl bg-lime/10 p-5 ring-1 ring-lime/40">
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-lime text-bg">
+      <div role="status" className="flex items-start gap-3 rounded-2xl bg-pine-soft p-5">
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-pine text-paper">
           <Check aria-hidden className="size-5" strokeWidth={3} />
         </span>
-        <p className="font-semibold">{state.message}</p>
+        <p className="font-medium text-pine">{state.message}</p>
       </div>
     )
   }
@@ -51,9 +51,9 @@ export function WaitlistForm({ defaultEmail = "" }: { defaultEmail?: string }) {
       noValidate
       className="flex flex-col gap-4"
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4">
         <div className="flex flex-col gap-2">
-          <Label htmlFor="wl-email">your email</Label>
+          <Label htmlFor="wl-email">Your email</Label>
           <Input
             id="wl-email"
             type="email"
@@ -71,7 +71,7 @@ export function WaitlistForm({ defaultEmail = "" }: { defaultEmail?: string }) {
           ) : null}
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="wl-school">your school</Label>
+          <Label htmlFor="wl-school">Your school</Label>
           <Input
             id="wl-school"
             autoComplete="organization"
@@ -93,7 +93,7 @@ export function WaitlistForm({ defaultEmail = "" }: { defaultEmail?: string }) {
         </p>
       ) : null}
       <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-fit">
-        {pending ? "adding you…" : "put me on the list"}
+        {pending ? "Adding you…" : "Put me on the list"}
       </Button>
     </form>
   )

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Anton, Inter } from "next/font/google"
+import { Anton, Fraunces, Inter } from "next/font/google"
 import { Providers } from "@/components/providers"
 import "./globals.css"
 
@@ -10,6 +10,17 @@ const inter = Inter({
   display: "swap",
 })
 
+// Display serif. Variable, with the SOFT/WONK axes that give it its warmth.
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: "variable",
+  style: ["normal", "italic"],
+  axes: ["SOFT", "WONK", "opsz"],
+  display: "swap",
+})
+
+// Wordmark only.
 const anton = Anton({
   variable: "--font-anton",
   subsets: ["latin"],
@@ -28,7 +39,7 @@ export const metadata: Metadata = {
   description:
     "The campus-only marketplace for verified college students. Post a task, book a student, buy and sell stuff. .edu only.",
   applicationName: "HUSTL",
-  appleWebApp: { capable: true, title: "HUSTL", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "HUSTL", statusBarStyle: "default" },
   formatDetection: { telephone: false },
   icons: {
     icon: [
@@ -46,8 +57,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0B0B0F",
-  colorScheme: "dark",
+  themeColor: "#F4EFE6",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -55,11 +66,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${anton.variable}`}>
+    <html lang="en" className={`${inter.variable} ${fraunces.variable} ${anton.variable}`}>
       <body>
         <a
           href="#main"
-          className="sr-only z-[100] rounded-full bg-lime px-4 py-2 font-semibold text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-[100] rounded-full bg-ink px-4 py-2 font-semibold text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
         </a>

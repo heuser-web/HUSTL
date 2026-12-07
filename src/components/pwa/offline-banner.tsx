@@ -17,10 +17,10 @@ export function OfflineBanner() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -60, opacity: 0 }}
           transition={{ type: "spring", stiffness: 500, damping: 34 }}
-          className="fixed inset-x-0 top-0 z-[60] mx-auto mt-[calc(env(safe-area-inset-top)+0.5rem)] flex w-fit items-center gap-2 rounded-full bg-surface-2 px-4 py-2 text-sm font-semibold shadow-lg ring-1 ring-line-strong"
+          className="fixed inset-x-0 top-0 z-[60] mx-auto mt-[calc(env(safe-area-inset-top)+0.5rem)] flex w-fit items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper shadow-lg"
         >
-          <WifiOff aria-hidden className="size-4 text-warning" />
-          you&apos;re offline. we&apos;ll pick up where you left off.
+          <WifiOff aria-hidden className="size-4" />
+          You&apos;re offline. We&apos;ll pick up where you left off.
         </motion.div>
       ) : null}
     </AnimatePresence>
