@@ -2,7 +2,9 @@ import Link from "next/link"
 import { Clock, MapPin, Star } from "lucide-react"
 import { cn } from "cn"
 import { TASK_CATEGORIES, URGENCIES, labelFor, type TaskCategory, type TaskStatus, type Urgency } from "@/lib/catalog"
+import type { PhotoKey } from "@/demo/photos"
 import { CategoryIcon } from "./category-icon"
+import { Photo } from "./photo"
 import { PricePill } from "./price-pill"
 import { StatusPill } from "./status-pill"
 import { UserAvatar } from "./user-avatar"
@@ -18,6 +20,9 @@ export interface TaskCardData {
   postedAgo: string
   status?: TaskStatus
   poster: { name: string; avatarUrl?: string | null; rating?: number | null; ratingCount?: number }
+  photo?: PhotoKey
+  /** e.g. "0.3 mi" from your home spot */
+  distance?: string
 }
 
 export function TaskCard({ task, href, className }: { task: TaskCardData; href?: string; className?: string }) {
@@ -51,9 +56,16 @@ export function TaskCard({ task, href, className }: { task: TaskCardData; href?:
         <PricePill cents={task.priceCents} />
       </header>
 
-      <h3 className="font-serif text-[1.3rem] leading-snug font-medium tracking-[-0.015em] text-balance text-ink">
-        {task.title}
-      </h3>
+      <div className="flex items-start gap-4">
+        <h3 className="min-w-0 flex-1 font-serif text-[1.3rem] leading-snug font-medium tracking-[-0.015em] text-balance text-ink">
+          {task.title}
+        </h3>
+        {task.photo ? (
+          <div className="relative size-[76px] shrink-0 overflow-hidden rounded-2xl bg-sunk ring-1 ring-rule">
+            <Photo photo={task.photo} alt="" fill sizes="76px" />
+          </div>
+        ) : null}
+      </div>
 
       <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
         <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-sunk px-3 text-ink">
@@ -71,7 +83,10 @@ export function TaskCard({ task, href, className }: { task: TaskCardData; href?:
         </span>
         <span className="inline-flex h-7 min-w-0 items-center gap-1.5 px-1 text-muted-foreground">
           <MapPin aria-hidden className="size-3.5 shrink-0" />
-          <span className="truncate">{task.place}</span>
+          <span className="truncate">
+            {task.place}
+            {task.distance ? ` · ${task.distance}` : ""}
+          </span>
         </span>
         {task.status && task.status !== "open" ? <StatusPill status={task.status} /> : null}
       </div>

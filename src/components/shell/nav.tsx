@@ -77,7 +77,15 @@ export function BottomNav({ preview = false, unread = 0 }: { preview?: boolean; 
 }
 
 /** Desktop sidebar. */
-export function SideNav({ preview = false, campusName }: { preview?: boolean; campusName?: string }) {
+export function SideNav({
+  preview = false,
+  campusName,
+  unread = 0,
+}: {
+  preview?: boolean
+  campusName?: string
+  unread?: number
+}) {
   const pathname = usePathname() ?? ""
   return (
     <aside
@@ -106,6 +114,12 @@ export function SideNav({ preview = false, campusName }: { preview?: boolean; ca
             >
               <it.icon aria-hidden className="size-5" strokeWidth={active ? 2.3 : 1.8} />
               {it.label}
+              {it.href === "/inbox" && unread > 0 ? (
+                <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-ember px-1.5 text-[11px] font-bold text-paper">
+                  {unread}
+                  <span className="sr-only"> unread</span>
+                </span>
+              ) : null}
             </Link>
           )
         })}
