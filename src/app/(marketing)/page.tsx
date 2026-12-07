@@ -1,3 +1,4 @@
+import { CampusBand } from "@/components/marketing/campus-band"
 import { Earners } from "@/components/marketing/earners"
 import { Faq } from "@/components/marketing/faq"
 import { Hero } from "@/components/marketing/hero"
@@ -15,6 +16,7 @@ export default function LandingPage() {
       <main id="main">
         <Hero />
         <HowItWorks />
+        <CampusBand />
         <Pillars />
         <Trust />
         <Earners />

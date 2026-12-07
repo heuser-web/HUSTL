@@ -30,6 +30,9 @@ export function SiteFooter() {
           <Link href="/sign-in" className="hover:text-ink">
             Sign in
           </Link>
+          <Link href="/credits" className="hover:text-ink">
+            Photo credits
+          </Link>
         </nav>
       </div>
       <div className="mx-auto mt-12 max-w-6xl px-5 sm:px-8">

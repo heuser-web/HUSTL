@@ -1,9 +1,12 @@
+import { Photo } from "@/components/brand/photo"
 import { formatCents } from "@/lib/money"
+import type { PhotoKey } from "@/demo/photos"
 
 const PILLARS = [
   {
     kicker: "Need a hand",
     title: "Tasks",
+    photo: "task-boxes-room" as PhotoKey,
     body: "Short gigs, right now. Moves, rides, errands, food runs.",
     items: [
       { label: "Help moving a couch", cents: 4000 },
@@ -15,6 +18,7 @@ const PILLARS = [
   {
     kicker: "Have a skill",
     title: "Services",
+    photo: "service-barber-shop" as PhotoKey,
     body: "Student pros with real reviews. Cuts, tutoring, photos, design.",
     items: [
       { label: "Fresh cut before formal", cents: 2000 },
@@ -26,6 +30,7 @@ const PILLARS = [
   {
     kicker: "Selling stuff",
     title: "Market",
+    photo: "listing-mini-fridge" as PhotoKey,
     body: "Used stuff from down the hall. No shipping, meet on campus.",
     items: [
       { label: "Mini-fridge", cents: 4500 },
@@ -49,6 +54,9 @@ export function Pillars() {
         <div className="mt-14 grid divide-y divide-rule-strong border-y border-rule-strong lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {PILLARS.map((p) => (
             <article key={p.title} className="py-9 lg:px-9 lg:first:pl-0 lg:last:pr-0">
+              <div className="relative mb-7 aspect-[4/3] overflow-hidden rounded-2xl bg-sunk ring-1 ring-rule">
+                <Photo photo={p.photo} alt="" fill sizes="(min-width: 1024px) 340px, 100vw" />
+              </div>
               <p className="text-sm font-medium text-ember">{p.kicker}</p>
               <h3 className="font-display mt-2 text-5xl text-ink">{p.title}</h3>
               <p className="mt-3 text-ink-2">{p.body}</p>

@@ -81,12 +81,12 @@ export function Hero() {
                 Join with your .edu <ArrowRight />
               </Link>
             </Button>
-            <a
-              href="#how"
+            <Link
+              href="/home"
               className="inline-flex h-11 items-center justify-center text-[0.95rem] font-medium text-ink underline decoration-rule-strong underline-offset-[6px] hover:decoration-ink"
             >
-              See how it works
-            </a>
+              Explore the demo
+            </Link>
           </div>
           <dl className="mt-12 grid w-full max-w-[34rem] grid-cols-3 gap-4 border-t border-rule pt-5 text-sm">
             {[
