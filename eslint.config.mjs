@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated test output (the HTML report bundles trace-viewer JS on failures).
+    "playwright-report/**",
+    "test-results/**",
+    "blob-report/**",
   ]),
 ])
 
